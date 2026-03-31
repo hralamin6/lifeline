@@ -1,7 +1,3 @@
 <?php
-
-use Illuminate\Support\Facades\Route;
-
-Route::get('/', function () {
-    return view('welcome');
-});
+require __DIR__.'/auth.php';
+Route::livewire('/', 'web::home')->name('web.home');
