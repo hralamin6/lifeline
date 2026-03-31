@@ -51,6 +51,9 @@
                 <x-menu-sub title="Settings" icon="o-cog-6-tooth">
                     <x-menu-item title="Wifi" icon="o-wifi" link="####" />
                     <x-menu-item title="Archives" icon="o-archive-box" link="####" />
+                    @auth
+                        <x-menu-item title="Security (2FA)" icon="o-shield-check" link="{{ route('two-factor.setup') }}" />
+                    @endauth
                 </x-menu-sub>
             </x-menu>
         </x-slot:sidebar>

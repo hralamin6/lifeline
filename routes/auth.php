@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\EmailVerificationController;
 use App\Http\Controllers\Auth\LogoutController;
+use App\Http\Controllers\SocialiteController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -21,8 +22,8 @@ Route::middleware('guest')->group(function () {
     Route::livewire('/password/reset', 'auth::password-reset-email')->name('password.request');
     Route::livewire('/password/reset/{token}', 'auth::password-reset')->name('password.reset');
 
-    Route::get('auth/{provider}/redirect', [\App\Http\Controllers\SocialiteController::class, 'loginSocial'])->name('socialite.auth');
-    Route::get('auth/{provider}/callback', [\App\Http\Controllers\SocialiteController::class, 'callbackSocial'])->name('socialite.callback');
+    Route::get('auth/{provider}/redirect', [SocialiteController::class, 'loginSocial'])->name('socialite.auth');
+    Route::get('auth/{provider}/callback', [SocialiteController::class, 'callbackSocial'])->name('socialite.callback');
 
 });
 
@@ -37,4 +38,10 @@ Route::middleware('auth')->group(function () {
 
     // Logout
     Route::post('/logout', LogoutController::class)->name('logout');
+
+    // Two-factor authentication challenge (must be reachable before passing the 2FA gate)
+    Route::livewire('/two-factor-challenge', 'auth::two-factor-challenge')->name('two-factor.challenge');
+
+    // Two-factor authentication setup (security settings page)
+    Route::livewire('/security/two-factor', 'auth::two-factor-setup')->name('two-factor.setup');
 });
