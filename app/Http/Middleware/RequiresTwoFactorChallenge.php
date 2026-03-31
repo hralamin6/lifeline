@@ -39,7 +39,7 @@ class RequiresTwoFactorChallenge
         ) {
             $request->session()->put('url.intended', $request->url());
 
-            return redirect()->route('two-factor.challenge');
+            return redirect()->route('two-factor.challenge', navigate: true);
         }
 
         return $next($request);

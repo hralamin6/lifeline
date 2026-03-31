@@ -1,7 +1,7 @@
-@extends('layouts.app')
+@extends('layouts.base')
 
 @section('body')
-    <div  class="bg-base-300">
+    <div  class="">
         @yield('content')
 
         @isset($slot)

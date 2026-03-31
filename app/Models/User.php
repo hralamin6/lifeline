@@ -2,21 +2,55 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Str;
-
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
+use Spatie\Permission\Traits\HasRoles;
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
 #[Fillable(['name', 'email', 'password', 'two_factor_secret', 'two_factor_recovery_codes', 'two_factor_confirmed_at'])]
 #[Hidden(['password', 'remember_token'])]
-class User extends Authenticatable
+class User extends Authenticatable implements MustVerifyEmail, HasMedia
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    use HasFactory, HasRoles, Notifiable, InteractsWithMedia;
+ public function registerMediaCollections(): void
+    {
+        $this->addMediaCollection('profile')->singleFile()->registerMediaConversions(function (?Media $media = null) {
+            $this->addMediaConversion('thumb')->quality('10')->nonQueued();
+        });
+
+        $this->addMediaCollection('banner')->singleFile()->registerMediaConversions(function (?Media $media = null) {
+            $this->addMediaConversion('thumb')->quality('10')->nonQueued();
+        });
+    }
+
+    public function getAvatarUrlAttribute(): string
+    {
+        // Spatie's getFirstMediaUrl is highly optimized and S3-compatible. 
+        // We avoid file_exists() because it adds slow Disk I/O operations and breaks on cloud storage (like Amazon S3).
+        if ($url = $this->getFirstMediaUrl('profile', 'thumb')) {
+            return $url;
+        }
+
+        // Fallback to beautiful external avatar generator
+        return 'https://ui-avatars.com/api/?name='.urlencode($this->name).'&background=random';
+    }
+
+    public function getBannerUrlAttribute(): ?string
+    {
+        if ($url = $this->getFirstMediaUrl('banner')) {
+            return $url;
+        }
+
+        return null;
+    }
 
     /**
      * Get the attributes that should be cast.

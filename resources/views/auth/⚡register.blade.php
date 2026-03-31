@@ -33,8 +33,9 @@ new #[Layout('layouts::auth')] #[Title('Create a new account')] class extends Co
         event(new Registered($user));
 
         Auth::login($user);
-        return redirect()->intended(route('web.home'));
-    }
+$url = session()->pull('url.intended', route('web.home'));
+
+return $this->redirect($url, navigate: true);    }
 };
 ?>
 

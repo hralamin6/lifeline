@@ -28,7 +28,7 @@ new #[Layout('layouts::auth')] #[Title('Two-Factor Authentication')] class exten
         /** @var User $user */
         $user = Auth::user()->fresh();
 
-        $google2fa = new Google2FA();
+        $google2fa = new Google2FA;
 
         $valid = $google2fa->verifyKey(
             secret: $user->two_factor_secret,
@@ -79,7 +79,7 @@ new #[Layout('layouts::auth')] #[Title('Two-Factor Authentication')] class exten
     <div class="w-full max-w-md">
         {{-- Header --}}
         <div class="text-center mb-8">
-            <a href="{{ route('web.home') }}" class="inline-block">
+            <a href="{{ route('web.home') }}" wire:navigate class="inline-block">
                 <x-logo class="w-auto h-16 mx-auto text-indigo-600 dark:text-indigo-400" />
             </a>
 

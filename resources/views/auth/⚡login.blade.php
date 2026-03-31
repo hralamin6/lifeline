@@ -34,7 +34,10 @@ new #[Layout('layouts::auth')] #[Title('Sign in to your account')] class extends
             $this->addError('email', trans('auth.failed'));
             return;
         }
-        return redirect()->intended(route('web.home'));
+        //wire navigate
+        $url = session()->pull('url.intended', route('web.home'));
+
+        return $this->redirect($url, navigate: true);
     }
 };
 ?>

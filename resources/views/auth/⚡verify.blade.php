@@ -10,15 +10,17 @@ new #[Layout('layouts::auth')] #[Title('Verify Your Email')] class extends Compo
     public function mount()
     {
         if (Auth::user()->hasVerifiedEmail()) {
-            return redirect()->intended(route('web.home'));
-        }
+$url = session()->pull('url.intended', route('web.home'));
+
+return $this->redirect($url, navigate: true);        }
     }
  
     public function resend()
     {
         if (Auth::user()->hasVerifiedEmail()) {
-            return redirect()->intended(route('web.home'));
-        }
+$url = session()->pull('url.intended', route('web.home'));
+
+return $this->redirect($url, navigate: true);        }
 
         Auth::user()->sendEmailVerificationNotification();
 

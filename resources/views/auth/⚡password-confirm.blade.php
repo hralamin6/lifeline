@@ -15,8 +15,9 @@ new #[Layout('layouts::auth')] #[Title('Confirm Password')] class extends Compon
 
         session()->put('auth.password_confirmed_at', time());
 
-        return redirect()->intended(route('web.home'));
-    }
+$url = session()->pull('url.intended', route('web.home'));
+
+return $this->redirect($url, navigate: true);    }
 };
 ?>
 

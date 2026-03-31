@@ -48,8 +48,9 @@ new #[Layout('layouts::auth')] #[Title('Reset Password')] class extends Componen
 
         if ($response == Password::PASSWORD_RESET) {
             session()->flash('status', trans($response));
-            return redirect()->intended(route('web.home'));        }
+$url = session()->pull('url.intended', route('web.home'));
 
+return $this->redirect($url, navigate: true);
         $this->addError('email', trans($response));
     }
 };
