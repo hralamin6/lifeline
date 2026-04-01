@@ -1,9 +1,9 @@
 <div>
-    <x-header title="Role Manager" subtitle="Create and manage roles with their permissions." separator progress-indicator>
+    <x-header :title="__('Role Manager')" :subtitle="__('Create and manage roles with their permissions.')" separator progress-indicator>
         <x-slot:actions>
             @can('create roles')
                 <x-button
-                    label="New Role"
+                    :label="__('New Role')"
                     icon="o-plus"
                     class="btn-primary"
                     wire:click="openCreate" />
@@ -13,13 +13,13 @@
 
     {{-- Create / Edit Form — wire:show is CSS-only, zero re-render --}}
     <div wire:show="showForm" class="mb-6">
-        <x-card title="{{ $editingRoleId ? 'Edit Role' : 'New Role' }}" shadow>
+        <x-card :title="$editingRoleId ? __('Edit Role') : __('New Role')" shadow>
             <form wire:submit="save" class="space-y-5 mt-2">
 
                 <x-input
-                    label="Role Name"
+                    :label="__('Role Name')"
                     wire:model="name"
-                    placeholder="e.g. manager"
+                    :placeholder="__('e.g. manager')"
                     icon="o-shield-check"
                     :error="$errors->first('name')" />
 
@@ -39,10 +39,10 @@
                         }
                     }">
                         <div class="flex items-center justify-between mb-4 mt-2 border-b border-base-200 pb-2">
-                            <p class="text-sm font-bold uppercase tracking-widest text-base-content/70">Role Permissions</p>
+                            <p class="text-sm font-bold uppercase tracking-widest text-base-content/70">{{ __('Role Permissions') }}</p>
                             <div class="flex gap-4">
-                                <button type="button" @click="selectAll()" class="text-xs font-bold text-success hover:scale-105 transition-transform uppercase tracking-wider">Select All</button>
-                                <button type="button" @click="unselectAll()" class="text-xs font-bold text-error hover:scale-105 transition-transform uppercase tracking-wider">Unselect All</button>
+                                <button type="button" @click="selectAll()" class="text-xs font-bold text-success hover:scale-105 transition-transform uppercase tracking-wider">{{ __('Select All') }}</button>
+                                <button type="button" @click="unselectAll()" class="text-xs font-bold text-error hover:scale-105 transition-transform uppercase tracking-wider">{{ __('Unselect All') }}</button>
                             </div>
                         </div>
 
@@ -60,8 +60,8 @@
                                             <span>{{ $module }}</span>
                                         </div>
                                         <div class="flex gap-2.5">
-                                            <button type="button" @click="selectGroup(groupIds)" class="text-[10px] font-bold text-success/80 hover:text-success hover:underline uppercase tracking-wider outline-none rounded" title="Select all in group">All</button>
-                                            <button type="button" @click="unselectGroup(groupIds)" class="text-[10px] font-bold text-error/80 hover:text-error hover:underline uppercase tracking-wider outline-none rounded" title="Unselect all in group">None</button>
+                                            <button type="button" @click="selectGroup(groupIds)" class="text-[10px] font-bold text-success/80 hover:text-success hover:underline uppercase tracking-wider outline-none rounded" title="Select all in group">{{ __('All') }}</button>
+                                            <button type="button" @click="unselectGroup(groupIds)" class="text-[10px] font-bold text-error/80 hover:text-error hover:underline uppercase tracking-wider outline-none rounded" title="Unselect all in group">{{ __('None') }}</button>
                                         </div>
                                     </div>
 
@@ -88,13 +88,13 @@
                 <div class="flex gap-2 pt-1">
                     <x-button
                         type="submit"
-                        :label="$editingRoleId ? 'Update Role' : 'Create Role'"
+                        :label="$editingRoleId ? __('Update Role') : __('Create Role')"
                         icon="o-check"
                         class="btn-primary btn-sm"
                         spinner="save" />
 
                     <x-button
-                        label="Cancel"
+                        :label="__('Cancel')"
                         class="btn-ghost btn-sm"
                         wire:click="cancel" />
                 </div>
@@ -105,9 +105,9 @@
     {{-- Roles Table --}}
     <x-card shadow>
         <x-table :headers="[
-            ['key' => 'name',        'label' => 'Role'],
-            ['key' => 'permissions', 'label' => 'Permissions', 'sortable' => false],
-            ['key' => 'users_count', 'label' => 'Users',       'sortable' => false],
+            ['key' => 'name',        'label' => __('Role')],
+            ['key' => 'permissions', 'label' => __('Permissions'), 'sortable' => false],
+            ['key' => 'users_count', 'label' => __('Users'),       'sortable' => false],
             ['key' => 'actions',     'label' => '',             'sortable' => false],
         ]" :rows="$roles">
 
@@ -123,13 +123,13 @@
                         type="button"
                         @click="show = !show"
                         class="text-xs text-primary underline underline-offset-2 hover:text-primary-focus">
-                        {{ $role->permissions->count() }} permission(s)
+                        {{ $role->permissions->count() }} {{ trans_choice('permission|permissions', $role->permissions->count()) }}
                     </button>
                     <div x-show="show" x-transition class="flex flex-wrap gap-1 mt-1.5">
                         @forelse($role->permissions->sortBy('name') as $perm)
                             <span class="badge badge-ghost badge-sm">{{ $perm->name }}</span>
                         @empty
-                            <span class="text-xs text-base-content/40 italic">Bypasses all (super-admin gate)</span>
+                            <span class="text-xs text-base-content/40 italic">{{ __('Bypasses all (super-admin gate)') }}</span>
                         @endforelse
                     </div>
                 </div>
@@ -148,7 +148,7 @@
                             icon="o-pencil-square"
                             class="btn-ghost btn-xs"
                             wire:click="openEdit({{ $role->id }})"
-                            tooltip="Edit role" />
+                            :tooltip="__('Edit role')" />
                     @endcan
 
                     @can('delete roles')
@@ -157,8 +157,8 @@
                                 icon="o-trash"
                                 class="btn-ghost btn-xs text-error"
                                 wire:click="delete({{ $role->id }})"
-                                wire:confirm="Delete role '{{ $role->name }}'? This cannot be undone."
-                                tooltip="Delete role" />
+                                wire:confirm="{{ __('Delete role') }} '{{ $role->name }}'? {{ __('This cannot be undone.') }}"
+                                :tooltip="__('Delete role')" />
                         @endunless
                     @endcan
                 </div>

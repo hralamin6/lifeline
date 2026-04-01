@@ -29,11 +29,13 @@ return [
     |
     */
 
-    'component_namespaces' => [ 
+    'component_namespaces' => [
         'layouts' => resource_path('views/layouts'),
          'app' => resource_path('views/app'),
-         'auth' => resource_path('views/auth'), 
+         'auth' => resource_path('views/auth'),
          'web' => resource_path('views/web'),
+        'pages' => resource_path('views/pages'),
+
     ],
 
     /*

@@ -1,41 +1,41 @@
 <div>
-    <x-header title="Settings" separator progress-indicator>
+    <x-header :title="__('Settings')" separator progress-indicator>
         <x-slot:actions>
-            <x-button label="Save" icon="o-check" class="btn-primary" wire:click="save" />
+            <x-button :label="__('Save')" icon="o-check" class="btn-primary" wire:click="save" />
         </x-slot:actions>
     </x-header>
 
     <div class="grid gap-8 lg:grid-cols-2">
-        <x-card title="General Settings" shadow>
+        <x-card :title="__('General Settings')" shadow>
             <div class="grid gap-4 mt-4">
                 <x-input 
-                    label="Site Name" 
+                    :label="__('Site Name')" 
                     icon="o-home" 
                     wire:model="settings.site_name" 
-                    placeholder="e.g. My Awesome Project" 
+                    :placeholder="__('e.g. My Awesome Project')" 
                 />
                 
                 <x-input 
-                    label="Site Email" 
+                    :label="__('Site Email')" 
                     icon="o-envelope" 
                     wire:model="settings.site_email" 
-                    placeholder="e.g. info@example.com" 
+                    :placeholder="__('e.g. info@example.com')" 
                 />
 
                 <x-textarea 
-                    label="Site Address" 
+                    :label="__('Site Address')" 
                     icon="o-map-pin" 
                     wire:model="settings.site_address" 
-                    placeholder="e.g. 123 Main St, New York, NY" 
+                    :placeholder="__('e.g. 123 Main St, New York, NY')" 
                     rows="3"
                 />
             </div>
         </x-card>
 
-        <x-card title="Branding" shadow>
+        <x-card :title="__('Branding')" shadow>
             <div class="grid gap-4 mt-4">
                 <x-file 
-                    label="Site Logo" 
+                    :label="__('Site Logo')" 
                     wire:model="site_image" 
                     accept="image/*" 
                     crop-after-change
@@ -52,7 +52,7 @@
                 </x-file>
                 
                 <p class="text-xs text-base-content/60">
-                    Max size: 2MB. Recommended dimensions: 512x512px.
+                    {{ __('Max size: 2MB. Recommended dimensions: 512x512px.') }}
                 </p>
             </div>
         </x-card>

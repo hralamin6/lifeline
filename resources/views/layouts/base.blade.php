@@ -31,16 +31,13 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
 
-    <body 
- x-cloak
-      x-data="{ 
-          theme: $persist(null)
-      }" 
-      :data-theme="theme">
+    <body
+        x-cloak x-data="{  theme: $persist(null)   }"
+        :data-theme="theme"
+
+    >
         @yield('body')
         <x-toast />
-        {{-- @RegisterServiceWorkerScript --}}
-
 
     </body>
 

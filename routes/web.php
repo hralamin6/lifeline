@@ -8,7 +8,7 @@ Route::livewire('/', 'web::home')->name('web.home');
 Route::livewire('/app', 'app::dashboard')->name('app.dashboard');
 Route::livewire('/app/settings', 'app::settings')->name('app.settings');
 Route::livewire('/app/roles', 'app::role-manager')->name('app.roles');
-Route::livewire('/app/user-roles', 'app::user-role-manager')->name('app.user-roles');
+Route::livewire('/app/users', 'app::users')->name('app.users');
 
 // Mary UI Spotlight Search Route
 Route::get('/api/spotlight', function (Request $request) {

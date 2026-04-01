@@ -1,10 +1,30 @@
 <?php
 
 use Livewire\Component;
+use Illuminate\Support\Facades\Session;
 
 new class extends Component
 {
-    //
+    public string $currentLocale = 'en';
+    
+    public array $languages = [
+        'en' => ['name' => 'English', 'icon' => 'o-language'],
+        'bn' => ['name' => 'বাংলা', 'icon' => 'o-language'],
+        'ar' => ['name' => 'العربية', 'icon' => 'o-language'],
+    ];
+
+    public function mount()
+    {
+        $this->currentLocale = Session::get('locale', config('app.locale', 'en'));
+    }
+
+    public function setLocale($locale)
+    {
+        if (array_key_exists($locale, $this->languages)) {
+            Session::put('locale', $locale);
+            $this->redirect(request()->header('Referer', '/'));
+        }
+    }
 };
 ?>
 
@@ -27,8 +47,18 @@ new class extends Component
                         </span>
                     </x-button>
 
+                    <x-dropdown icon="o-language" class="btn-ghost btn-circle btn-sm text-base-content/80 hover:text-primary transition-colors shadow-none" right no-x-anchor>
+                        @foreach($languages as $code => $lang)
+                            <x-menu-item 
+                                :title="$lang['name']" 
+                                wire:click="setLocale('{{ $code }}')" 
+                                class="rounded-lg m-1 {{ $currentLocale === $code ? 'text-primary font-bold bg-primary/10' : '' }}" 
+                            />
+                        @endforeach
+                    </x-dropdown>
+
                     <x-dropdown icon="o-swatch" class="btn-ghost btn-circle btn-sm text-base-content/80 hover:text-primary transition-colors shadow-none" right no-x-anchor>
-                        @foreach(['light' => '🌞 Light', 'dark' => '🌙 Dark', 'dim' => '🌑 Dim'] as $value => $label)
+                        @foreach(['light' => '🌞 ' . __('Light'), 'dark' => '🌙 ' . __('Dark'), 'dim' => '🌑 ' . __('Dim')] as $value => $label)
                             <x-menu-item :title="$label" x-on:click="theme = '{{ $value }}'" x-bind:class="theme === '{{ $value }}' ? 'text-primary font-bold bg-primary/10' : ''" class="rounded-lg m-1" />
                         @endforeach
                     </x-dropdown>
@@ -45,7 +75,7 @@ new class extends Component
                     {{-- Desktop Search --}}
                     <label class="input input-sm border border-base-200/50 bg-base-200/30 hover:bg-base-200/80 rounded-full flex items-center gap-2 cursor-pointer w-64 lg:w-[280px] transition-all duration-300 focus-within:w-auto focus-within:lg:w-[360px] focus-within:ring-2 focus-within:ring-primary/20 focus-within:bg-base-100 mr-2 shadow-sm" @click.stop="$dispatch('mary-search-open')">
                         <x-icon name="o-magnifying-glass" class="w-4 h-4 text-base-content/50" />
-                        <span class="flex-1 text-left font-medium text-sm text-base-content/50">Search everything...</span>
+                        <span class="flex-1 text-left font-medium text-sm text-base-content/50">{{ __('Search everything...') }}</span>
                         <kbd class="kbd kbd-xs bg-base-100/50 border-none text-base-content/40 shadow-none font-sans font-bold">⌘K</kbd>
                     </label>
 
@@ -58,9 +88,20 @@ new class extends Component
 
                     <div class="divider divider-horizontal mx-0 h-5 opacity-20"></div>
 
+                    {{-- Language Selector --}}
+                    <x-dropdown icon="o-language" class="btn-ghost btn-circle btn-sm text-base-content/80 hover:text-primary transition-colors shadow-none hover:bg-base-200/50" right no-x-anchor>
+                        @foreach($languages as $code => $lang)
+                            <x-menu-item 
+                                :title="$lang['name']" 
+                                wire:click="setLocale('{{ $code }}')" 
+                                class="rounded-lg m-1 {{ $currentLocale === $code ? 'text-primary font-bold bg-primary/10' : '' }}" 
+                            />
+                        @endforeach
+                    </x-dropdown>
+
                     {{-- Theme Selector --}}
                     <x-dropdown icon="o-swatch" class="btn-ghost btn-circle btn-sm text-base-content/80 hover:text-primary transition-colors shadow-none hover:bg-base-200/50" right no-x-anchor>
-                        @foreach(['light' => '🌞 Light', 'dark' => '🌙 Dark', 'dim' => '🌑 Dim'] as $value => $label)
+                        @foreach(['light' => '🌞 ' . __('Light'), 'dark' => '🌙 ' . __('Dark'), 'dim' => '🌑 ' . __('Dim')] as $value => $label)
                             <x-menu-item :title="$label" x-on:click="theme = '{{ $value }}'" x-bind:class="theme === '{{ $value }}' ? 'text-primary font-bold bg-primary/10' : ''" class="rounded-lg m-1" />
                         @endforeach
                     </x-dropdown>

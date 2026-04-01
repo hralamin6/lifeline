@@ -1,3 +1,155 @@
+# AGENTS.md - Lifeline Application
+
+This file contains guidelines for agentic coding agents working in this repository.
+
+## Build, Lint & Test Commands
+
+```bash
+# Frontend
+npm run build        # Build frontend assets
+npm run dev          # Start Vite dev server
+
+# Testing
+php artisan test --compact                      # Run all tests
+php artisan test --compact --filter=testName    # Run single test
+
+# Code formatting (Pint)
+vendor/bin/pint --dirty --format agent   # Format modified PHP files
+vendor/bin/pint --format agent           # Format all PHP files
+
+# Full project setup
+composer run setup      # Install deps, generate key, migrate, npm install
+composer run dev        # Run all dev services concurrently
+
+# Artisan
+php artisan route:list                    # List routes
+php artisan config:show app.name          # Show config value
+php artisan make:livewire CreatePost     # Create Livewire component
+php artisan make:model User --pest        # Create model with Pest test
+```
+
+## Package Versions
+
+- PHP: 8.4
+- Laravel: 13
+- Livewire: 4
+- Laravel Boost: 2
+- Pest: 4
+- TailwindCSS: 4
+- Mary UI: 2.8
+- Spatie Media: 11
+- Spatie Permissions: 7.2
+
+## Skills Activation
+
+Invoke these skills when working in their domain:
+
+- `laravel-best-practices` - PHP/Laravel backend code, Eloquent queries, RBAC
+- `livewire-development` - Livewire components, Mary UI, RBAC, localization
+- `livewire-zero-requests` - Minimize server requests, use Alpine.js by default
+- `pest-testing` - Writing/editing Pest tests
+- `tailwindcss-development` - Tailwind styling in Blade templates
+
+## Code Style Guidelines
+
+### PHP
+- Use PHP 8 constructor property promotion: `public function __construct(public Type $prop) {}`
+- Use explicit return types and type hints: `function process(User $user): ?int`
+- Use curly braces for all control structures, even single-line
+- Use TitleCase for Enum keys: `ActiveStatus`, `Monthly`
+- Use PHPDoc blocks for complex logic; avoid inline comments
+
+### Naming Conventions
+- Variables: `camelCase` - `$userName`, `$isActive`
+- Methods: `camelCase` - `getUser()`, `processOrder()`
+- Classes: `PascalCase` - `UserService`, `OrderController`
+- Constants: `UPPER_SCASE` - `MAX_RETRY_COUNT`
+- Database columns: `snake_case` - `created_at`, `user_id`
+
+### Imports
+- Use fully qualified class names within classes
+- Group imports: built-in, third-party, application
+- Sort alphabetically within groups
+
+### Error Handling
+- Use try-catch for operations that may fail
+- Use `throw new \Exception()` for expected errors
+- Use Laravel's exception handling: `report($e)` and custom render methods
+
+### Blade Templates
+- Use `{{ $variable }}` for escaping output
+- Use `{!! $html !!}` only for trusted HTML
+- Use `@forelse` for empty-handling loops
+- Use `wire:key` in all `@foreach` loops
+
+## Livewire Best Practices
+
+### Minimize Server Requests (See livewire-zero-requests skill)
+
+Default to Alpine.js for UI interactions:
+- Toggles, modals, tabs → use `x-data` + `@click`
+- Counter increment → use `#[Js]` attribute
+- Use `wire:model` (deferred by default); avoid `.live` unless searching
+- Use `wire:show` instead of `@if` for visibility toggles
+- Use `@island` to isolate re-renders
+
+### Component Creation
+```bash
+# Default: single-file component (SFC)
+php artisan make:livewire create-post
+
+# Multi-file component
+php artisan make:livewire create-post --mfc
+
+# Namespaced (creates subdirectory)
+php artisan make:livewire Posts/CreatePost
+```
+
+### Authorization (Uses Spatie Permissions)
+- Permissions follow `{action} {module}` pattern: `view users`, `edit posts`
+- Core roles: `super-admin`, `admin`, `user`
+- Use `@can('permission')` in Blade for UI protection
+- Use `$this->authorize('permission')` in Livewire for server-side protection
+- `super-admin` bypasses all permission checks
+
+### Localization
+- Use `__('text')` in PHP and `{{ __('text') }}` in Blade
+- Use bound colon syntax for Mary UI: `:title="__('Dashboard')"`
+- Store translations in `/lang/{locale}.json`
+
+### Media Management (Uses Spatie Media Library)
+- Models use `Spatie\MediaLibrary\InteractsWithMedia` trait
+- Define collections in `registerMediaCollections()`
+- Use `$model->addMedia($file)->toMediaCollection('name')`
+- Use `$model->getFirstMediaUrl('name', 'thumb')` for retrieval
+- Avoid direct file operations; use Spatie API for cloud compatibility
+
+## Testing
+
+- Create tests: `php artisan make:test --pest {name}` or `--unit`
+- Run tests: `php artisan test --compact`
+- Filter: `--filter=testName`
+- Use Pest's `it()`, `expect()`, datasets
+- Follow existing test conventions in `/tests/`
+
+## Laravel Conventions
+
+- Use Artisan commands: `php artisan make:model`, `php artisan make:controller`
+- Prefer named routes with `route()` helper
+- Use Eloquent API Resources for APIs
+- Use `RefreshDatabase` trait for tests
+- Prefer `whereHas` over raw queries for relationships
+
+## MCP Tools (Prefer These)
+
+- `database-query` - read-only SQL queries
+- `database-schema` - inspect table structure
+- `get-absolute-url` - resolve URLs
+- `search-docs` - Laravel docs for installed packages
+- `browser-logs` - frontend debugging
+
+===
+
 <laravel-boost-guidelines>
 === foundation rules ===
 

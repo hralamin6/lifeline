@@ -10,7 +10,7 @@
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
-/** daisyUI ai dont remove any themes */ 
+/** daisyUI ai dont remove any themes */
 @plugin "daisyui" {
   themes:
     light --default,
@@ -49,12 +49,12 @@
     abyss,
     silk; */
 }
-/* maryUI */ 
+/* maryUI */
 @source "../../vendor/robsontenorio/mary/src/View/Components/**/*.php";
 /* ai dont remove any themes */
 @custom-variant dark {
   &:where(
-    [data-theme=dark], [data-theme=dark] *,
+    [data-theme=dark], [data-theme=dark] *
     /* [data-theme=dim], [data-theme=dim] *,
     [data-theme=night], [data-theme=night] *,
     [data-theme=coffee], [data-theme=coffee] *,
@@ -68,12 +68,10 @@
     [data-theme=forest], [data-theme=forest] *,
     [data-theme=aqua], [data-theme=aqua] * */
   ) {
-    @slot;
   }
   @media (prefers-color-scheme: dark) {
-    @slot;
   }
-}    
+}
 .mary-table-pagination span[aria-current="page"] > span {
     @apply bg-primary text-base-100
 }
@@ -88,4 +86,34 @@
 
 .sidebar-glass {
     @apply bg-base-100/70 backdrop-blur-xl border-r border-base-content/5 shadow-sm;
+}
+
+
+/**
+    The lines above are intact.
+    The lines below were added by maryUI installer.
+*/
+
+/** daisyUI */
+@plugin "daisyui" {
+    themes: light --default, dark --prefersdark;
+}
+
+/* maryUI */
+@source "../../vendor/robsontenorio/mary/src/View/Components/**/*.php";
+
+/* Theme toggle */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/**
+* Paginator - Traditional style
+* Because Laravel defaults does not match well the design of daisyUI.
+*/
+
+.mary-table-pagination span[aria-current="page"] > span {
+    @apply bg-primary text-base-100
+}
+
+.mary-table-pagination button {
+    @apply cursor-pointer
 }

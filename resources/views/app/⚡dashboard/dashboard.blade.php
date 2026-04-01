@@ -1,5 +1,5 @@
 <div>
-    <x-header title="Dashboard" separator progress-indicator />
+    <x-header :title="__('Dashboard')" separator progress-indicator />
 {{-- 
     <div class="grid gap-6 lg:grid-cols-4">
         <x-stat title="Total Users" :value="$stats['total_users']" icon="o-users" color="text-primary" />
